@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Try-On Studio | VIRTUE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="overflow: hidden; background: #000;">
+
+    <header>
+        <a href="index.html" class="logo">VIRTUE</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cart.html">Wardrobe</a>
+        </nav>
+    </header>
+
+    <div class="tryon-ui" style="position: absolute; top: 120px; width: 100%; text-align: center; pointer-events: none; z-index: 10;">
+        <p style="background: rgba(157, 78, 221, 0.2); backdrop-filter: blur(10px); color: white; display: inline-block; padding: 12px 25px; border-radius: 50px; border: 1px solid rgba(199, 125, 255, 0.3); letter-spacing: 1px;">
+            Step back until your upper body is visible
+        </p>
+    </div>
+
+    <div style="position: relative; width: 100vw; height: calc(100vh - 80px);">
+        <video id="video" style="display: none;" playsinline></video>
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    
+    <script src="js/tryon.js"></script>
+</body>
+</html>

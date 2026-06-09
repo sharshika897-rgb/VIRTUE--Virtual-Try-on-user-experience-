@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIRTUE - Virtual Fashion Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: #0b0214; /* Deep purple background from laptop photo */
+            color: white;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- APPLE STYLE NAVIGATION: TIGHT & BOX-FREE --- */
+        header {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 40px 80px; 
+            z-index: 100;
+            background: transparent !important; 
+            border: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 50px; 
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.6); 
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 400;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        /* --- HERO SECTION: BIG, CENTERED LOGO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-main {
+            font-size: 7.5rem; 
+            letter-spacing: 30px; 
+            margin: 0; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1); /* Slight ambient glow */
+        }
+
+        .subtext {
+            font-size: 0.9rem; 
+            letter-spacing: 8px; 
+            margin-top: 5px; 
+            margin-bottom: 50px; 
+            font-weight: 300; 
+            opacity: 0.6; 
+            text-transform: uppercase;
+        }
+
+        /* --- BUTTONS: GLASSY & GLOWING --- */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            padding: 16px 50px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            width: 320px;
+            display: inline-block;
+            margin-bottom: 15px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* White glow effect for the transparent Try button */
+        .btn-glow-white:hover {
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Filled theme-color button with purple glow */
+        .btn-filled {
+            background: #9d4edd !important; /* Theme purple fill */
+            border: 1px solid #9d4edd;
+            box-shadow: 0 0 25px rgba(157, 78, 221, 0.4); /* Built-in purple glow */
+            font-weight: 600;
+        }
+
+        .btn-filled:hover {
+            background: #b46eec !important; /* Lighter purple on hover */
+            box-shadow: 0 0 40px rgba(157, 78, 221, 0.6); /* Intensified glow */
+            transform: scale(1.02);
+        }
+
+        /* --- GLASSMORPHIC CATALOG SECTION --- */
+        #catalog {
+            padding: 120px 0;
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(25px); 
+            -webkit-backdrop-filter: blur(25px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .catalog-title {
+            text-align: center;
+            font-size: 2.2rem;
+            letter-spacing: 12px;
+            margin-bottom: 80px;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        #catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            border-color: rgba(157, 78, 221, 0.5);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="vrmall.html" class="nav-link">VR Mall</a>
+            <a href="cart.html" class="nav-link">Cart</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="logo-main">VIRTUE</h1>
+        <p class="subtext">Experience Fashion Like Never Before</p>
+
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            <a href="vrmall.html" class="glass-btn btn-filled">EXPLORE THE VIRTUAL MALL</a>
+            <a href="tryon.html" class="glass-btn btn-glow-white">TRY VIRTUAL DRESSING</a>
+        </div>
+    </section>
+
+    <section id="catalog">
+        <h2 class="catalog-title">CURATED CATALOG</h2>
+        <div id="catalog-grid">
+            </div>
+    </section>
+
+    <script>
+        const products = [
+            { id: 1, name: "Elegant Blue Floral", price: 1500, img: "dress1.png" },
+            { id: 2, name: "Midnight Velvet", price: 1700, img: "dress1.png" },
+            { id: 3, name: "Summer Breeze", price: 1300, img: "dress1.png" }
+        ];
+
+        function renderCatalog() {
+            const catalog = document.getElementById('catalog-grid');
+            if (!catalog) return;
+            catalog.innerHTML = "";
+
+            products.forEach(product => {
+                catalog.innerHTML += `
+                    <div class="product-card">
+                        <img src="dresses/${product.img}" alt="${product.name}" style="width: 100%; border-radius: 15px; margin-bottom: 25px;">
+                        <h3 style="font-weight: 400; font-size: 1.1rem; letter-spacing: 1px;">${product.name}</h3>
+                        <p style="color: #9d4edd; font-weight: 600; margin-bottom: 30px;">₹${product.price}</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <button class="glass-btn btn-glow-white" onclick="addToCart(${product.id})" style="width: 100%; height: 45px; padding: 0; font-size: 0.85rem; border-radius: 12px; backdrop-filter: none;">ADD TO WARDROBE</button>
+                            <button onclick="tryNow('${product.img}')" style="background: transparent; border: none; color: rgba(255,255,255,0.4); cursor: pointer; font-size: 0.75rem; letter-spacing: 2px; margin-top: 5px;">QUICK TRY-ON</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function tryNow(imgName) {
+            localStorage.setItem("selectedDress", imgName);
+            window.location.href = "tryon.html";
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push(product);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(product.name + " added to wardrobe!");
+        }
+
+        renderCatalog();
+    </script>
+</body>
+</html>

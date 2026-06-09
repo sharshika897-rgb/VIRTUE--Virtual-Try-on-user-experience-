@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VIRTUE VR Mall</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        /* 1. THE LOADING SCREEN */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #1a0b3a 0%, #050212 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; /* Stays on top of everything */
+            transition: opacity 1s ease-out;
+        }
+
+        .loader-logo {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 10px;
+            background: linear-gradient(90deg, #c77dff, #9d4edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loader-progress {
+            width: 0%;
+            height: 100%;
+            background: #c77dff;
+            box-shadow: 0 0 15px #c77dff;
+            position: absolute;
+            transition: width 0.4s ease;
+        }
+
+        .loading-text {
+            margin-top: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* 2. THE NAV (Hidden during loading) */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(18, 9, 44, 0.4);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0; /* Starts hidden */
+            transition: opacity 1s ease;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 700; letter-spacing: 4px; color: #c77dff; text-decoration: none; }
+        nav a { margin-left: 25px; text-decoration: none; color: white; font-weight: 500; opacity: 0.8; transition: 0.3s; padding: 8px 20px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.2); }
+        nav a:hover { opacity: 1; background: rgba(199, 125, 255, 0.2); border-color: #c77dff; }
+    </style>
+</head>
+<body>
+
+    <div id="loading-screen">
+        <div class="loader-logo">VIRTUE</div>
+        <div class="loader-bar">
+            <div class="loader-progress" id="progress-bar"></div>
+        </div>
+        <div class="loading-text" id="status-text">Entering VR Mall...</div>
+    </div>
+
+    <header id="mall-header">
+        <a href="index.html" class="logo">VIRTUE</a>
+        <nav>
+            <a href="index.html"> Home</a>
+            <a href="cart.html">🛒 My Cart</a>
+        </nav>
+    </header>
+
+    <a-scene id="vr-scene" renderer="colorManagement:true; physicallyCorrectLights:true">
+        <a-assets timeout="10000">
+            <a-asset-item id="mall" src="models/mall.glb"></a-asset-item>
+        </a-assets>
+
+        <a-light type="ambient" intensity="1.5"></a-light>
+        <a-light type="directional" position="3 5 2" intensity="1.2"></a-light>
+        <a-sky color="#0f0c29"></a-sky> 
+        <a-plane rotation="-90 0 0" width="100" height="100" color="#1a1a1a"></a-plane>
+        <a-entity gltf-model="#mall" position="0 0 -5" scale="2 2 2"></a-entity>
+        <a-entity camera look-controls wasd-controls position="0 1.6 4"></a-entity>
+    </a-scene>
+
+    <script>
+        const loader = document.getElementById('loading-screen');
+        const progressBar = document.getElementById('progress-bar');
+        const statusText = document.getElementById('status-text');
+        const header = document.getElementById('mall-header');
+        const scene = document.querySelector('a-scene');
+
+        // Update progress bar based on A-Frame loading
+        scene.addEventListener('renderstart', () => {
+            progressBar.style.width = '100%';
+            statusText.innerText = 'Syncing Reality...';
+            
+            // Wait a small beat for the 3D to actually paint on screen
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                header.style.opacity = '1';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 1000); // Remove from DOM after fade
+            }, 800);
+        });
+
+        // Fake progress for visual appeal during asset fetch
+        let progress = 0;
+        const fakeLoad = setInterval(() => {
+            if (progress < 85) {
+                progress += Math.random() * 10;
+                progressBar.style.width = progress + '%';
+            } else {
+                clearInterval(fakeLoad);
+            }
+        }, 200);
+    </script>
+</body>
+</html>

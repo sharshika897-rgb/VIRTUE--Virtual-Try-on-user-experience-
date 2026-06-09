@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Wardrobe | VIRTUE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">VIRTUE</a>
+        <nav>
+            <a href="index.html">Home</a> 
+            <a href="vrmall.html">VR Mall</a>
+        </nav>
+    </header>
+
+    <h2 style="margin-top: 50px; font-weight: 300; font-size: 2.5rem; letter-spacing: 2px; text-align: center;">YOUR WARDROBE</h2>
+    
+    <div id="cartItems" class="grid-container">
+        </div>
+
+    <script>
+        function renderCart() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let container = document.getElementById("cartItems");
+            container.innerHTML = "";
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; margin-top: 50px;">
+                        <p style="opacity: 0.5; font-size: 1.3rem;">Your wardrobe is empty.</p>
+                        <br>
+                        <a href="index.html#catalog" class="btn-primary">Go to Catalog</a>
+                    </div>`;
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                container.innerHTML += `
+                    <div class="cart-tile">
+                        <img src="dresses/${item.img}" onerror="this.src='https://via.placeholder.com/200'">
+                        <h3 style="color:#c77dff; margin-bottom:5px;">${item.name}</h3>
+                        <p style="margin-bottom: 20px; font-weight: 600; font-size: 1.2rem;">₹${item.price}</p>
+                        <button class="btn-primary" style="width:100%; margin-bottom:10px;" onclick="buyItem(${index})">Buy Now</button>
+                        <button class="btn-secondary" style="width:100%;" onclick="removeFromCart(${index})">Remove</button>
+                    </div>
+                `;
+            });
+        }
+
+        // The Logic: Removes item and RE-SAVES to localStorage
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.splice(index, 1); // Remove 1 item at this position
+            localStorage.setItem("cart", JSON.stringify(cart)); // Save the "shorter" list
+            renderCart(); // Refresh the screen
+        }
+
+        // The Fix: Buy triggers removal + alert
+        function buyItem(index) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const itemName = cart[index].name;
+            
+            alert("Order Confirmed for " + itemName + "! It has been moved to your permanent collection.");
+            
+            // This is the part that was missing - actually updating the data
+            removeFromCart(index); 
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>
